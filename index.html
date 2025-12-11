@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launching CIAnext Network</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #002200 0%, #000000 100%);
+            color: #ccffcc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Background Animation - Omniverse Particles */
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .node {
+            position: absolute;
+            background: rgba(57, 255, 20, 0.6);
+            /* Hexagon shape */
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            animation: float 10s infinite ease-in-out;
+            box-shadow: 0 0 10px #39ff14;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(90deg); }
+            50% { transform: translate(0, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+        }
+
+        /* Title Animation */
+        h1 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            color: #39ff14;
+            animation: fadeInDown 1.5s ease-out forwards;
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Button Container */
+        .launch-button-container {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            animation: zoomIn 1s ease-out 1s forwards; /* Delays appearance */
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* The Button Link */
+        .launch-link {
+            display: block;
+            text-decoration: none;
+            border-radius: 50%;
+            padding: 10px;
+            background: rgba(0, 50, 0, 0.5);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #39ff14;
+        }
+
+        .launch-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(57, 255, 20, 1);
+        }
+
+        /* The Image inside the button */
+        .launch-img {
+            width: 150px; /* Adjust size as needed */
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 4px solid #39ff14;
+        }
+
+        /* Pulse Animation for the button */
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 2px solid #39ff14;
+            animation: pulse 2s infinite;
+            z-index: -1;
+            box-shadow: 0 0 15px #39ff14;
+        }
+
+        @keyframes pulse {
+            0% { width: 150px; height: 150px; opacity: 1; }
+            100% { width: 300px; height: 300px; opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-animation" id="bg-animation">
+        <!-- Nodes will be added by JS for randomness -->
+    </div>
+
+    <h1>Launching CIA-next Network</h1>
+
+    <div class="launch-button-container">
+        <div class="pulse-ring"></div>
+        <!-- 
+            PASTE YOUR LINK HERE 
+            Replace '#' with your actual URL, e.g., href="https://www.example.com"
+        -->
+        <a href="http://www.cianext.com" class="launch-link" target="_blank">
+            <img src="WhatsApp Image 2025-12-10 at 14.49.31_1dcff729.jpg" alt="Launch Button" class="launch-img">
+        </a>
+    </div>
+
+    <h3>Chinnavedampatti Industrial Association</h3>
+
+
+    <script>
+        // Simple script to generate background nodes
+        const bg = document.getElementById('bg-animation');
+        const nodeCount = 20;
+
+        for (let i = 0; i < nodeCount; i++) {
+            const node = document.createElement('div');
+            node.classList.add('node');
+            
+            // Random size
+            const size = Math.random() * 20 + 5;
+            node.style.width = `${size}px`;
+            node.style.height = `${size}px`;
+
+            // Random position
+            node.style.left = `${Math.random() * 100}%`;
+            node.style.top = `${Math.random() * 100}%`;
+
+            // Random animation delay
+            node.style.animationDelay = `${Math.random() * 5}s`;
+            node.style.animationDuration = `${Math.random() * 10 + 5}s`;
+
+            bg.appendChild(node);
+        }
+    </script>
+</body>
+</html>
